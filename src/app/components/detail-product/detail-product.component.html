@@ -1,0 +1,18 @@
+<div *ngIf="loading" class="loading">Chargement...</div>
+
+<div *ngIf="!loading && produit" class="detail-container">
+  <h2>{{ produit.libelle }}</h2>
+  <img [src]="produit.image" [alt]="produit.libelle" class="detail-img">
+  
+  <p><strong>Marque:</strong> {{ produit.marque }}</p>
+  <p><strong>Prix:</strong> {{ produit.prix_unitaires }} DT</p>
+  <p><strong>Description courte:</strong> {{ produit.descriptionCourte }}</p>
+  <p><strong>Description longue:</strong> {{ produit.descriptionLongue }}</p>
+  <p><strong>Type de peau:</strong> {{ produit.typePeau }}</p>
+  <p><strong>Pays d'origine:</strong> {{ produit.paysOrigine }}</p>
+  <p><strong>Hypoallergénique:</strong> {{ produit.hypoallergenique ? 'Oui' : 'Non' }}</p>
+  <p><strong>Note:</strong> {{ produit.note }} ⭐</p>
+  <p><strong>Ingrédients:</strong> {{ produit.ingredients }}</p>
+
+  <button (click)="goBack()">⬅ Retour</button>
+</div>

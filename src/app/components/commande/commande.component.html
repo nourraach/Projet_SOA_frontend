@@ -1,0 +1,35 @@
+<div class="commandes-container">
+  <h1>Mes Commandes</h1>
+
+  <div class="actions-section">
+    <button (click)="checkout()">🛒 Passer la commande</button>
+    <p class="message" *ngIf="message">{{ message }}</p>
+  </div>
+
+  <div class="empty-state" *ngIf="!commandes.length">
+    <p>📭 Aucune commande pour le moment</p>
+  </div>
+
+  <div *ngIf="commandes.length">
+    <div *ngFor="let cmd of commandes" class="commande-card">
+      <h3>Commande #{{ cmd.idCommande }} - {{ cmd.dateCmd | date:'dd/MM/yyyy à HH:mm' }}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Quantité</th>
+            <th>Sous-Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let ligne of cmd.lignes">
+            <td>{{ ligne.produit.libelle }}</td>
+            <td>{{ ligne.quantite }}</td>
+            <td>{{ ligne.sousTotal }} DT</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>💰 Total : {{ getTotal(cmd) }} DT</p>
+    </div>
+  </div>
+</div>

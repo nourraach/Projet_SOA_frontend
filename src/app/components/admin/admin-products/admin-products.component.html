@@ -1,0 +1,115 @@
+<div class="admin-products">
+  <div class="header">
+    <h1>Gestion des Produits</h1>
+    <button class="btn-add" (click)="openAddModal()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+      </svg>
+      Ajouter un produit
+    </button>
+  </div>
+
+  <div class="products-table" *ngIf="!loading && products.length">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Nom</th>
+          <th>Catégorie</th>
+          <th>Prix</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>
+            <img [src]="product.imageUrl" [alt]="product.libelle" class="product-img">
+          </td>
+          <td>{{ product.libelle }}</td>
+          <td>{{ product.categorie?.libelle || 'N/A' }}</td>
+          <td>{{ product.prix }} DT</td>
+          <td>
+            <span class="stock-badge" [class.low]="product.stock < 10">
+              {{ product.stock }}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-edit" (click)="openEditModal(product)">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+              </button>
+              <button class="btn-delete" (click)="deleteProduct(product.idProduit)">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && !products.length">
+    <p>Aucun produit pour le moment</p>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ isEditMode ? 'Modifier le produit' : 'Ajouter un produit' }}</h2>
+        <button class="btn-close" (click)="closeModal()">×</button>
+      </div>
+      
+      <form (ngSubmit)="saveProduct()">
+        <div class="form-group">
+          <label>Nom du produit</label>
+          <input type="text" [(ngModel)]="currentProduct.libelle" name="libelle" required>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="currentProduct.description" name="description" rows="3"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prix (DT)</label>
+            <input type="number" [(ngModel)]="currentProduct.prix" name="prix" step="0.01" required>
+          </div>
+
+          <div class="form-group">
+            <label>Stock</label>
+            <input type="number" [(ngModel)]="currentProduct.stock" name="stock" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Catégorie</label>
+          <select [(ngModel)]="currentProduct.categorie.idCategorie" name="categorie" required>
+            <option [value]="null">Sélectionner une catégorie</option>
+            <option *ngFor="let cat of categories" [value]="cat.idCategorie">
+              {{ cat.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>URL de l'image</label>
+          <input type="text" [(ngModel)]="currentProduct.imageUrl" name="imageUrl">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" (click)="closeModal()">Annuler</button>
+          <button type="submit" class="btn-save">
+            {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

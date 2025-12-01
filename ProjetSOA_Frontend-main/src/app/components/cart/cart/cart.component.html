@@ -1,0 +1,55 @@
+<div class="cart-container">
+  <h1>Votre Panier</h1>
+
+  <div *ngIf="!cart || !cart.lignes?.length">
+    <p>Panier vide</p>
+    <a routerLink="/products">Retour aux produits</a>
+  </div>
+
+  <div *ngIf="cart?.lignes?.length">
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Quantité</th>
+          <th>Prix Total</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cart.lignes">
+          <td>{{ item.produit.libelle }}</td>
+          <td>{{ item.quantite }}</td>
+          <td>{{ item.sousTotal }} DT</td>
+          <td>
+            <button (click)="addQty(item.produit.idProduit)">+</button>
+            <button (click)="removeQty(item.produit.idProduit)">-</button>
+            <button (click)="remove(item.produit.idProduit)">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <p>Total sans promo : {{ getTotal() }} DT</p>
+      <p *ngIf="cart.codePromo">Remise ({{ cart.codePromo.code }}): -{{ cart.remise }} DT</p>
+      <p>Total avec promo : {{ getTotalWithPromo() }} DT</p>
+      <p>Total avec livraison : {{ getTotalWithDelivery() }} DT</p>
+    </div>
+
+    <div class="promo">
+      <input type="text" placeholder="Code Promo" [(ngModel)]="promoCode">
+      <button (click)="applyPromo()">Appliquer</button>
+      <button (click)="removePromo()">Retirer promo</button>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px;">
+      <button (click)="clear()">Vider le panier</button>
+      <button 
+        style="padding: 14px 32px; background: #ec4899; color: white; border: none; border-radius: 20px; font-size: 1.1rem;"
+        (click)="checkout()">
+        Passer la commande
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="cart-container">
+  <div *ngIf="!cart || !cart.lignes?.length" class="empty-cart">
+    <p>Panier vide</p>
+    <a routerLink="/products">Retour aux produits</a>
+  </div>
+
+  <div *ngIf="cart?.lignes?.length" class="cart-content">
+    <!-- Table des produits -->
+    <div class="cart-table">
+      <div class="table-header">
+        <div class="header-cell">PRODUIT</div>
+        <div class="header-cell">QUANTITÉ</div>
+        <div class="header-cell">PRIX TOTAL</div>
+        <div class="header-cell">ACTIONS</div>
+      </div>
+
+      <div class="table-body">
+        <div class="table-row" *ngFor="let item of cart.lignes">
+          <div class="cell product-cell">
+            {{ item.produit.libelle }}
+          </div>
+          <div class="cell quantity-cell">
+            {{ item.quantite }}
+          </div>
+          <div class="cell price-cell">
+            {{ item.sousTotal }} DT
+          </div>
+          <div class="cell actions-cell">
+            <button class="btn-qty" (click)="addQty(item.produit.idProduit)">+</button>
+            <button class="btn-qty" (click)="removeQty(item.produit.idProduit)">-</button>
+            <button class="btn-remove" (click)="remove(item.produit.idProduit)">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section totaux -->
+    <div class="totals-section">
+      <div class="total-row">
+        <span class="total-label">Total sans promo :</span>
+        <span class="total-value">{{ getTotal() }} DT</span>
+      </div>
+      <div class="total-row" *ngIf="cart.codePromo">
+        <span class="total-label">Total avec promo :</span>
+        <span class="total-value">{{ getTotalWithPromo() }} DT</span>
+      </div>
+      <div class="total-row final-total">
+        <span class="total-label">Total avec livraison :</span>
+        <span class="total-value">{{ getTotalWithDelivery() }} DT</span>
+      </div>
+    </div>
+
+    <!-- Section code promo -->
+    <div class="promo-section">
+      <input 
+        type="text" 
+        class="promo-input" 
+        placeholder="Code Promo" 
+        [(ngModel)]="promoCode">
+      <button class="btn-promo" (click)="applyPromo()">Appliquer</button>
+      <button class="btn-promo-remove" (click)="removePromo()">Retirer promo</button>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="action-buttons">
+      <button class="btn-clear" (click)="clear()">Vider le panier</button>
+      <button class="btn-checkout" (click)="checkout()">Passer la commande</button>
+    </div>
+  </div>
+</div>

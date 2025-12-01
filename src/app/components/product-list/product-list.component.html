@@ -1,0 +1,163 @@
+<div class="products-container">
+  <!-- Header -->
+  <div class="header">
+    <h1 class="title">Nos Produits Beauté</h1>
+
+  </div>
+
+  <!-- Section recherche et catégories sur la même ligne -->
+  <div class="filters-row">
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+      <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="applyFilters()"
+        placeholder="Rechercher un produit, marque..."
+        class="search-input"
+      />
+      <button 
+        class="clear-btn" 
+        (click)="resetFilters()"
+        *ngIf="searchTerm || selectedCategory"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Catégories -->
+    <div class="categories-section">
+      <h3 class="categories-title">CATEGORIES</h3>
+      <div class="categories-pills">
+        <button 
+          class="category-pill" 
+          [class.active]="!selectedCategory"
+          (click)="selectCategory('')"
+        >
+          All
+        </button>
+        <button 
+          *ngFor="let cat of categories" 
+          class="category-pill"
+          [class.active]="selectedCategory === cat"
+          (click)="selectCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Résultats -->
+  <div class="results-info">
+    <p>{{ produitsFiltered.length }} produit(s) trouvé(s)</p>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement des produits...</p>
+  </div>
+
+  <!-- Aucun résultat -->
+  <div *ngIf="!loading && produitsFiltered.length === 0" class="no-results">
+    <p>😔 Aucun produit ne correspond à votre recherche</p>
+    <button class="reset-btn" (click)="resetFilters()">Voir tous les produits</button>
+  </div>
+
+  <!-- Grille de produits -->
+  <div class="product-grid" *ngIf="!loading && produitsFiltered.length > 0">
+    <div class="product-card" *ngFor="let p of produitsFiltered">
+      
+      <!-- Bouton favori -->
+      <button 
+        class="favori-btn" 
+        [class.active]="isFavori(p.idProduit)"
+        (click)="toggleFavori(p.idProduit, $event)"
+        [title]="isFavori(p.idProduit) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+      >
+        {{ isFavori(p.idProduit) ? '❤️' : '🤍' }}
+      </button>
+
+      <img [src]="p.image" class="product-img" [alt]="p.libelle">
+
+      <!-- Badge catégorie -->
+      <span class="category-badge" *ngIf="p.categorie">
+        {{ getCategoryName(p.categorie) }}
+      </span>
+
+      <h3 class="product-title">{{ p.libelle }}</h3>
+
+      <p class="product-brand">{{ p.marque }}</p>
+
+      <p class="product-short">{{ p.descriptionCourte }}</p>
+
+      <p class="product-price">{{ p.prix_unitaires }} DT</p>
+
+      <div class="product-actions">
+        <button class="add-btn" (click)="addToCart(p.idProduit)">
+          🛒 Ajouter
+        </button>
+        <button class="detail-btn" (click)="openProductDetails(p)">
+          👁️ Détails
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal détails produit -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()" *ngIf="selectedProduct">
+      <button class="modal-close" (click)="closeModal()">✕</button>
+      
+      <div class="modal-body">
+        <!-- Image -->
+        <div class="modal-image">
+          <img [src]="selectedProduct.image" [alt]="selectedProduct.libelle">
+        </div>
+
+        <!-- Informations -->
+        <div class="modal-info">
+          <span class="modal-category" *ngIf="selectedProduct.categorie">
+            {{ getCategoryName(selectedProduct.categorie) }}
+          </span>
+          
+          <h2 class="modal-title">{{ selectedProduct.libelle }}</h2>
+          
+          <p class="modal-brand">{{ selectedProduct.marque }}</p>
+          
+          <p class="modal-price">{{ selectedProduct.prix_unitaires }} DT</p>
+          
+          <div class="modal-description">
+            <h3>Description</h3>
+            <p>{{ selectedProduct.descriptionLongue || selectedProduct.descriptionCourte }}</p>
+          </div>
+
+          <div class="modal-details">
+            <div class="detail-item" *ngIf="selectedProduct.typePeau">
+              <strong>Type de peau:</strong> {{ selectedProduct.typePeau }}
+            </div>
+            <div class="detail-item" *ngIf="selectedProduct.paysOrigine">
+              <strong>Origine:</strong> {{ selectedProduct.paysOrigine }}
+            </div>
+            <div class="detail-item" *ngIf="selectedProduct.hypoallergenique">
+              <strong>Hypoallergénique:</strong> Oui
+            </div>
+            <div class="detail-item" *ngIf="selectedProduct.note">
+              <strong>Note:</strong> {{ selectedProduct.note }}/5 ⭐
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button class="modal-add-btn" (click)="addToCart(selectedProduct.idProduit); closeModal()">
+              🛒 Ajouter au panier
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

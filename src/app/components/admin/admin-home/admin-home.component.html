@@ -1,0 +1,52 @@
+<div class="admin-home">
+  <div class="welcome-section">
+    <h1>Bienvenue dans le panneau d'administration</h1>
+    <p>Gérez votre boutique en ligne facilement</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="!loading">
+    <div class="stat-card users">
+      <div class="stat-icon">
+        <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.totalUsers }}</h3>
+        <p>Utilisateurs</p>
+      </div>
+      <a routerLink="/admin/users" class="stat-link">Voir tous →</a>
+    </div>
+
+    <div class="stat-card products">
+      <div class="stat-icon">
+        <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <h3>{{ stats.totalProducts }}</h3>
+        <p>Produits</p>
+      </div>
+      <a routerLink="/admin/products" class="stat-link">Gérer →</a>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Actions rapides</h2>
+    <div class="actions-grid">
+      <button class="action-btn" routerLink="/admin/products">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Ajouter un produit
+      </button>
+      <button class="action-btn" routerLink="/admin/users">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        Gérer les utilisateurs
+      </button>
+    </div>
+  </div>
+</div>

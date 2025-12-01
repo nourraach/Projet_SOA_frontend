@@ -1,0 +1,102 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-logo" routerLink="/home">
+      <span class="logo-text">BEAUTY</span>
+      <span class="logo-dot">•</span>
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="navbar-menu">
+      <li><a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Accueil</a></li>
+      <li><a routerLink="/products" routerLinkActive="active">Produits</a></li>
+      <li *ngIf="isAuthenticated"><a routerLink="/commande" routerLinkActive="active">Commandes</a></li>
+      <li *ngIf="isAuthenticated && isAdmin()"><a routerLink="/admin/users" routerLinkActive="active">Gestion Utilisateurs</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="navbar-actions">
+      <!-- Favoris (visible seulement si connecté) -->
+      <button *ngIf="isAuthenticated" class="icon-btn favoris-btn" routerLink="/favoris">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+        </svg>
+        <span class="favoris-badge" *ngIf="favorisCount > 0">{{ favorisCount }}</span>
+      </button>
+
+      <!-- Panier (visible seulement si connecté) -->
+      <button *ngIf="isAuthenticated" class="icon-btn cart-btn" routerLink="/cart">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <span class="cart-badge" *ngIf="cartItemsCount > 0">{{ cartItemsCount }}</span>
+      </button>
+
+      <!-- Menu utilisateur -->
+      <div class="user-menu-container" *ngIf="isAuthenticated">
+        <button class="icon-btn user-btn" (click)="toggleUserMenu()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+        </button>
+        
+        <!-- Dropdown menu -->
+        <div class="user-dropdown" *ngIf="isUserMenuOpen">
+          <div class="user-info">
+            <p class="user-name">{{ currentUser?.nom }}</p>
+            <p class="user-email">{{ currentUser?.email }}</p>
+          </div>
+          <div class="user-dropdown-divider"></div>
+          <button class="user-dropdown-item" routerLink="/commande" (click)="toggleUserMenu()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            Mes commandes
+          </button>
+          <button *ngIf="isAdmin()" class="user-dropdown-item" routerLink="/admin/users" (click)="toggleUserMenu()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            Gestion Utilisateurs
+          </button>
+          <button class="user-dropdown-item logout" (click)="logout()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+            Déconnexion
+          </button>
+        </div>
+      </div>
+
+      <!-- Boutons connexion/inscription (si non connecté) -->
+      <div class="auth-buttons" *ngIf="!isAuthenticated">
+        <button class="btn-login" (click)="goToLogin()">Connexion</button>
+        <button class="btn-register" (click)="goToRegister()">Inscription</button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-btn" (click)="toggleMenu()">
+        <svg *ngIf="!isMenuOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg *ngIf="isMenuOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.open]="isMenuOpen">
+    <ul class="mobile-menu-list">
+      <li><a routerLink="/home" (click)="toggleMenu()">Accueil</a></li>
+      <li><a routerLink="/products" (click)="toggleMenu()">Produits</a></li>
+      <li *ngIf="isAuthenticated"><a routerLink="/favoris" (click)="toggleMenu()">❤️ Favoris</a></li>
+      <li *ngIf="isAuthenticated"><a routerLink="/commande" (click)="toggleMenu()">Commandes</a></li>
+      <li *ngIf="isAuthenticated && isAdmin()"><a routerLink="/admin/users" (click)="toggleMenu()">Gestion Utilisateurs</a></li>
+      <li *ngIf="!isAuthenticated"><a routerLink="/login" (click)="toggleMenu()">Connexion</a></li>
+      <li *ngIf="!isAuthenticated"><a routerLink="/register" (click)="toggleMenu()">Inscription</a></li>
+      <li *ngIf="isAuthenticated"><a (click)="logout(); toggleMenu()">Déconnexion</a></li>
+    </ul>
+  </div>
+</nav>

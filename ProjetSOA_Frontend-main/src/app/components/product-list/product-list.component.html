@@ -1,0 +1,103 @@
+<div class="products-container">
+  <!-- Header -->
+  <div class="header">
+    <h1 class="title">Nos Produits Beauté ✨</h1>
+    <button class="cart-btn" (click)="goToCart()">
+      🛒 Voir le panier
+    </button>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters-section">
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="applyFilters()"
+        placeholder="🔍 Rechercher un produit, marque..."
+        class="search-input"
+      />
+    </div>
+
+    <!-- Filtre par catégorie -->
+    <div class="category-filter">
+      <label for="category">Catégorie :</label>
+      <select 
+        id="category"
+        [(ngModel)]="selectedCategory" 
+        (ngModelChange)="applyFilters()"
+        class="category-select"
+      >
+        <option value="">Toutes les catégories</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <!-- Bouton réinitialiser -->
+    <button 
+      class="reset-btn" 
+      (click)="resetFilters()"
+      *ngIf="searchTerm || selectedCategory"
+    >
+      ❌ Réinitialiser
+    </button>
+  </div>
+
+  <!-- Résultats -->
+  <div class="results-info">
+    <p>{{ produitsFiltered.length }} produit(s) trouvé(s)</p>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement des produits...</p>
+  </div>
+
+  <!-- Aucun résultat -->
+  <div *ngIf="!loading && produitsFiltered.length === 0" class="no-results">
+    <p>😔 Aucun produit ne correspond à votre recherche</p>
+    <button class="reset-btn" (click)="resetFilters()">Voir tous les produits</button>
+  </div>
+
+  <!-- Grille de produits -->
+  <div class="product-grid" *ngIf="!loading && produitsFiltered.length > 0">
+    <div class="product-card" *ngFor="let p of produitsFiltered">
+      
+      <!-- Bouton favori -->
+      <button 
+        class="favori-btn" 
+        [class.active]="isFavori(p.idProduit)"
+        (click)="toggleFavori(p.idProduit, $event)"
+        [title]="isFavori(p.idProduit) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+      >
+        {{ isFavori(p.idProduit) ? '❤️' : '🤍' }}
+      </button>
+
+      <img [src]="p.image" class="product-img" [alt]="p.libelle">
+
+      <!-- Badge catégorie -->
+      <span class="category-badge" *ngIf="p.categorie">
+        {{ getCategoryName(p.categorie) }}
+      </span>
+
+      <h3 class="product-title">{{ p.libelle }}</h3>
+
+      <p class="product-brand">{{ p.marque }}</p>
+
+      <p class="product-short">{{ p.descriptionCourte }}</p>
+
+      <p class="product-price">{{ p.prix_unitaires }} DT</p>
+
+      <div class="product-actions">
+        <button class="add-btn" (click)="addToCart(p.idProduit)">
+          🛒 Ajouter
+        </button>
+        <button class="detail-btn" [routerLink]="['/products', p.idProduit]">
+          👁️ Détails
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

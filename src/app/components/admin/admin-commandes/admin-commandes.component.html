@@ -1,0 +1,125 @@
+<div class="admin-commandes-container">
+  <div class="header">
+    <h1>Gestion des Commandes</h1>
+    <div class="filters">
+      <button 
+        class="filter-btn" 
+        [class.active]="filtreStatut === 'EN_ATTENTE'"
+        (click)="changeFiltreStatut('EN_ATTENTE')">
+        En attente
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="filtreStatut === 'TOUS'"
+        (click)="changeFiltreStatut('TOUS')">
+        Toutes
+      </button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Chargement des commandes...
+  </div>
+
+  <!-- Liste des commandes -->
+  <div *ngIf="!loading && commandes.length === 0" class="empty-state">
+    <p>Aucune commande trouvée</p>
+  </div>
+
+  <div class="commandes-grid" *ngIf="!loading && commandes.length > 0">
+    <div class="commande-card" *ngFor="let commande of commandes">
+      <!-- En-tête -->
+      <div class="commande-header">
+        <div class="commande-info">
+          <h3>Commande #{{ commande.idCommande }}</h3>
+          <span class="date">{{ commande.dateCmd | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <span class="badge" [ngClass]="getStatutBadgeClass(commande.statut)">
+          {{ getStatutLabel(commande.statut) }}
+        </span>
+      </div>
+
+      <!-- Client -->
+      <div class="commande-section">
+        <h4>👤 Client</h4>
+        <p><strong>{{ commande.user?.nom }}</strong></p>
+        <p>{{ commande.user?.email }}</p>
+      </div>
+
+      <!-- Livraison -->
+      <div class="commande-section">
+        <h4>📍 Livraison</h4>
+        <p>{{ commande.adresseLivraison }}</p>
+        <p>📞 {{ commande.telephone }}</p>
+      </div>
+
+      <!-- Paiement -->
+      <div class="commande-section">
+        <h4>💳 Paiement</h4>
+        <p>{{ getModePaiementLabel(commande.modePaiement) }}</p>
+      </div>
+
+      <!-- Commentaire -->
+      <div class="commande-section" *ngIf="commande.commentaire">
+        <h4>💬 Commentaire</h4>
+        <p>{{ commande.commentaire }}</p>
+      </div>
+
+      <!-- Motif refus -->
+      <div class="commande-section alert-danger" *ngIf="commande.motifRefus">
+        <h4>❌ Motif du refus</h4>
+        <p>{{ commande.motifRefus }}</p>
+      </div>
+
+      <!-- Produits -->
+      <div class="commande-section">
+        <h4>📦 Produits ({{ commande.lignes.length }})</h4>
+        <div class="produits-list">
+          <div class="produit-item" *ngFor="let ligne of commande.lignes">
+            <span>{{ ligne.produit.libelle }}</span>
+            <span>x{{ ligne.quantite }}</span>
+            <strong>{{ ligne.sousTotal | number:'1.2-2' }} €</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div class="commande-total">
+        <span>Total</span>
+        <strong>{{ commande.totalFinal | number:'1.2-2' }} €</strong>
+      </div>
+
+      <!-- Actions -->
+      <div class="commande-actions">
+        <button 
+          *ngIf="commande.statut === 'EN_ATTENTE'" 
+          class="btn-success"
+          (click)="accepterCommande(commande.idCommande)">
+          ✓ Accepter
+        </button>
+        <button 
+          *ngIf="commande.statut === 'EN_ATTENTE'" 
+          class="btn-danger"
+          (click)="refuserCommande(commande.idCommande)">
+          ✗ Refuser
+        </button>
+        <button 
+          *ngIf="commande.statut === 'ACCEPTEE'" 
+          class="btn-info"
+          (click)="livrerCommande(commande.idCommande)">
+          📦 Marquer comme livrée
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

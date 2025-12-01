@@ -1,0 +1,11 @@
+.admin-content {
+  min-height: calc(100vh - 70px);
+  background: #f9fafb;
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 1rem;
+  }
+}

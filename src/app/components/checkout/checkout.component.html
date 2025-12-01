@@ -1,0 +1,153 @@
+<div class="checkout-container">
+  <div class="checkout-card">
+    <h1>Finaliser ma commande</h1>
+    
+    <!-- Messages -->
+    <div *ngIf="successMessage" class="success-message">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Résumé panier -->
+    <div class="order-summary">
+      <h2>Résumé de la commande</h2>
+      <div class="total-amount">
+        <span>Total à payer :</span>
+        <strong>{{ panierTotal | number:'1.2-2' }} €</strong>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <form (ngSubmit)="passerCommande()" class="checkout-form">
+      <!-- Adresse de livraison -->
+      <div class="form-group">
+        <label for="adresse">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Adresse de livraison *
+        </label>
+        <textarea
+          id="adresse"
+          [(ngModel)]="adresseLivraison"
+          name="adresse"
+          rows="3"
+          placeholder="Entrez votre adresse complète"
+          required
+          [disabled]="loading"
+        ></textarea>
+      </div>
+
+      <!-- Téléphone -->
+      <div class="form-group">
+        <label for="telephone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          Téléphone *
+        </label>
+        <input
+          type="tel"
+          id="telephone"
+          [(ngModel)]="telephone"
+          name="telephone"
+          placeholder="06 12 34 56 78"
+          required
+          [disabled]="loading"
+        />
+      </div>
+
+      <!-- Mode de paiement -->
+      <div class="form-group">
+        <label>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          Mode de paiement *
+        </label>
+        <div class="payment-options">
+          <label class="radio-option" [class.selected]="modePaiement === 'SUR_PLACE'">
+            <input
+              type="radio"
+              name="modePaiement"
+              value="SUR_PLACE"
+              [(ngModel)]="modePaiement"
+              [disabled]="loading"
+            />
+            <div class="option-content">
+              <span class="option-title">💵 Paiement sur place</span>
+              <span class="option-desc">Payez à la livraison</span>
+            </div>
+          </label>
+
+          <label class="radio-option" [class.selected]="modePaiement === 'EN_LIGNE'">
+            <input
+              type="radio"
+              name="modePaiement"
+              value="EN_LIGNE"
+              [(ngModel)]="modePaiement"
+              [disabled]="loading"
+            />
+            <div class="option-content">
+              <span class="option-title">💳 Paiement en ligne</span>
+              <span class="option-desc">Paiement sécurisé</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Commentaire -->
+      <div class="form-group">
+        <label for="commentaire">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Commentaire (optionnel)
+        </label>
+        <textarea
+          id="commentaire"
+          [(ngModel)]="commentaire"
+          name="commentaire"
+          rows="2"
+          placeholder="Instructions spéciales pour la livraison..."
+          [disabled]="loading"
+        ></textarea>
+      </div>
+
+      <!-- Boutons -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" routerLink="/cart" [disabled]="loading">
+          Retour au panier
+        </button>
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          <span *ngIf="!loading">Passer la commande</span>
+          <span *ngIf="loading">Traitement...</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Info -->
+    <div class="info-box">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <p>Votre commande sera soumise à validation par notre équipe. Vous recevrez une notification une fois validée.</p>
+    </div>
+  </div>
+</div>

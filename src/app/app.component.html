@@ -1,0 +1,4 @@
+<app-navbar *ngIf="isAuthenticated && !isAdminRoute"></app-navbar>
+<router-outlet></router-outlet>
+<!-- Chatbot visible partout sauf login/register/admin -->
+<app-chatbot></app-chatbot>

@@ -1,0 +1,258 @@
+/* 🌸 Style minimaliste et élégant */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+  padding: 30px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🎀 Titre principal */
+h1 {
+  text-align: center;
+  color: #831843;
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* 🛒 Panier vide */
+div:first-child {
+  text-align: center;
+  padding: 60px 40px;
+  background: white;
+  border-radius: 16px;
+  margin: 0 auto;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(190, 24, 93, 0.08);
+  border: 1px solid #fbcfe8;
+}
+
+div:first-child p {
+  font-size: 1.3rem;
+  color: #831843;
+  margin-bottom: 25px;
+  opacity: 0.8;
+}
+
+div:first-child a {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #ec4899;
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+div:first-child a:hover {
+  background: #db2777;
+  transform: translateY(-1px);
+}
+
+/* 📋 Tableau épuré */
+table {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(190, 24, 93, 0.08);
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+thead {
+  background: #fdf2f8;
+}
+
+thead th {
+  color: #831843;
+  padding: 18px 20px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #fbcfe8;
+}
+
+tbody tr {
+  border-bottom: 1px solid #fdf2f8;
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #fdf2f8;
+}
+
+tbody td {
+  padding: 20px;
+  color: #701a75;
+  font-weight: 400;
+}
+
+/* 🎨 Boutons simples */
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 0 4px;
+  font-size: 0.85rem;
+  background: #fce7f3;
+  color: #db2777;
+}
+
+button:hover {
+  background: #fbcfe8;
+  transform: translateY(-1px);
+}
+
+/* 💰 Section totaux */
+.totals {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(190, 24, 93, 0.08);
+  border: 1px solid #fbcfe8;
+}
+
+.totals p {
+  margin: 10px 0;
+  font-size: 1.1rem;
+  color: #701a75;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.totals p:last-child {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #831843;
+  border-top: 1px solid #fbcfe8;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+/* 🏷️ Section code promo */
+.promo {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(190, 24, 93, 0.08);
+  border: 1px solid #fbcfe8;
+}
+
+.promo input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #fbcfe8;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  background: #fdf2f8;
+  transition: all 0.2s ease;
+}
+
+.promo input:focus {
+  border-color: #ec4899;
+  background: white;
+}
+
+.promo button {
+  background: #ec4899;
+  color: white;
+  padding: 12px 20px;
+}
+
+.promo button:hover {
+  background: #db2777;
+}
+
+.promo button:last-child {
+  background: #9d174d;
+}
+
+.promo button:last-child:hover {
+  background: #831843;
+}
+
+/* 🗑️ Bouton vider panier */
+button:contains("Vider") {
+  background: #fdf2f8;
+  color: #9d174d;
+  padding: 12px 24px;
+  margin-right: 12px;
+}
+
+button:contains("Vider"):hover {
+  background: #fbcfe8;
+}
+
+/* ✅ Bouton passer commande */
+button:contains("Passer la commande") {
+  background: #ec4899;
+  color: white;
+  padding: 14px 32px;
+  font-size: 1.1rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+}
+
+button:contains("Passer la commande"):hover {
+  background: #db2777;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  :host {
+    padding: 20px 15px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  table {
+    font-size: 0.9rem;
+  }
+  
+  tbody td {
+    padding: 15px 12px;
+  }
+  
+  .promo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  button {
+    margin: 2px;
+  }
+}
+
+/* ✨ Animation subtile */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+div:first-child, table, .totals, .promo {
+  animation: fadeIn 0.4s ease-out;
+}

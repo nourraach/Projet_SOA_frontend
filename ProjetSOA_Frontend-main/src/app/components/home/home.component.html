@@ -1,0 +1,326 @@
+<!-- Animated Background -->
+<div class="animated-bg">
+  <div class="circle circle-1"></div>
+  <div class="circle circle-2"></div>
+  <div class="circle circle-3"></div>
+</div>
+
+<!-- Hero Section with Split Design -->
+<section class="hero-split">
+  <div class="hero-left">
+    <div class="hero-content-wrapper">
+      <span class="hero-badge">✨ Nouvelle Collection 2024</span>
+      <h1 class="hero-title">
+        Révélez Votre
+        <span class="gradient-text">Beauté</span>
+        Naturelle
+      </h1>
+      <p class="hero-description">
+        Découvrez notre gamme exclusive de produits de beauté haut de gamme. 
+        Des formules innovantes pour sublimer votre peau.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Produits</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Satisfaction</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">50K+</span>
+          <span class="stat-label">Clientes</span>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <button class="btn-gradient" routerLink="/products">
+          <span>Découvrir la Collection</span>
+          <svg class="btn-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </button>
+        <button class="btn-outline-red" routerLink="/products">
+          <svg class="play-icon" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path>
+          </svg>
+          <span>Voir la Vitrine</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="hero-right">
+    <div class="product-showcase">
+      <div class="showcase-card card-1">
+        <img src="assets/images/parfumhome.avif" alt="Parfum" onerror="this.src='assets/images/placeholder.jpg'">
+        <div class="card-overlay">
+          <h3>Parfums</h3>
+          <p>Fragrances exclusives</p>
+        </div>
+      </div>
+      <div class="showcase-card card-2">
+        <img src="assets/images/seromhome.avif" alt="Sérum" onerror="this.src='assets/images/placeholder.jpg'">
+        <div class="card-overlay">
+          <h3>Sérums</h3>
+          <p>Soins intensifs</p>
+        </div>
+      </div>
+      <div class="floating-badge badge-1">
+        <span class="badge-icon"></span>
+        <span class="badge-text">Premium Quality</span>
+      </div>
+      <div class="floating-badge badge-2">
+        <span class="badge-icon">✨</span>
+        <span class="badge-text">100% Naturel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trending Products Carousel -->
+<section class="trending-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <span class="section-tag">🔥 Tendances</span>
+        <h2 class="section-title-creative">
+          Nos <span class="highlight-red">Best-Sellers</span>
+        </h2>
+        <p class="section-subtitle">Les produits les plus aimés par nos clientes</p>
+      </div>
+      <button class="btn-view-all" routerLink="/products">
+        Voir tout
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="products-carousel" *ngIf="!loading">
+      <div class="product-card-creative" *ngFor="let product of featuredProducts" [routerLink]="['/products', product.idProduit]">
+        <div class="product-image-wrapper">
+          <img [src]="product.image" [alt]="product.libelle" onerror="this.src='assets/images/placeholder.jpg'">
+          <div class="product-badges">
+            <span class="badge-new" *ngIf="product.note >= 4.5">NEW</span>
+            <span class="badge-hot">🔥</span>
+          </div>
+          <button class="quick-add-btn">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="product-info-creative">
+          <span class="product-category">{{ product.marque }}</span>
+          <h3 class="product-name-creative">{{ product.libelle }}</h3>
+          <div class="product-rating-creative">
+            <div class="stars-wrapper">
+              <span class="stars-filled" [style.width.%]="(product.note / 5) * 100">★★★★★</span>
+              <span class="stars-empty">★★★★★</span>
+            </div>
+            <span class="rating-count">({{ product.note }})</span>
+          </div>
+          <div class="product-price-wrapper">
+            <span class="product-price-creative">{{ product.prix_unitaires | number:'1.2-2' }}€</span>
+            <span class="price-label">TTC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading-creative" *ngIf="loading">
+      <div class="loader-heart">
+        <div class="heart">💗</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Categories -->
+<section class="categories-creative">
+  <div class="container">
+    <div class="categories-grid-creative">
+      <div class="category-card-large" style="background: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);">
+        <div class="category-content-creative">
+          <span class="category-icon">💄</span>
+          <h3 class="category-title-creative">Maquillage</h3>
+          <p class="category-desc">Plus de 200 produits</p>
+          <button class="btn-category" routerLink="/products">
+            Explorer
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="category-decoration">
+          <div class="deco-circle"></div>
+          <div class="deco-circle"></div>
+        </div>
+      </div>
+
+      <div class="category-card-large" style="background: linear-gradient(135deg, #FD79A8 0%, #E84393 100%);">
+        <div class="category-content-creative">
+          <span class="category-icon">✨</span>
+          <h3 class="category-title-creative">Soins Visage</h3>
+          <p class="category-desc">Routine complète</p>
+          <button class="btn-category" routerLink="/products">
+            Explorer
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="category-decoration">
+          <div class="deco-circle"></div>
+          <div class="deco-circle"></div>
+        </div>
+      </div>
+
+      <div class="category-card-large" style="background: linear-gradient(135deg, #FF7675 0%, #D63031 100%);">
+        <div class="category-content-creative">
+          <span class="category-icon">🌸</span>
+          <h3 class="category-title-creative">Parfums</h3>
+          <p class="category-desc">Fragrances uniques</p>
+          <button class="btn-category" routerLink="/products">
+            Explorer
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="category-decoration">
+          <div class="deco-circle"></div>
+          <div class="deco-circle"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promo Banner Creative -->
+<section class="promo-creative">
+  <div class="promo-container">
+    <div class="promo-content-creative">
+      <span class="promo-tag">💝 Offre Limitée</span>
+      <h2 class="promo-title-creative">
+        Jusqu'à <span class="promo-percent">-40%</span>
+      </h2>
+      <p class="promo-text">Sur une sélection de produits de beauté premium</p>
+      <div class="promo-countdown">
+        <div class="countdown-item">
+          <span class="countdown-number">12</span>
+          <span class="countdown-label">Jours</span>
+        </div>
+        <span class="countdown-separator">:</span>
+        <div class="countdown-item">
+          <span class="countdown-number">08</span>
+          <span class="countdown-label">Heures</span>
+        </div>
+        <span class="countdown-separator">:</span>
+        <div class="countdown-item">
+          <span class="countdown-number">45</span>
+          <span class="countdown-label">Min</span>
+        </div>
+      </div>
+      <button class="btn-promo" routerLink="/products">
+        J'en profite maintenant
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="promo-visual">
+      <div class="promo-circle"></div>
+      <div class="promo-image-wrapper">
+        <img src="assets/images/soldes.webp" alt="Promo" onerror="this.src='assets/images/placeholder.jpg'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="features-creative">
+  <div class="container">
+    <h2 class="section-title-center">
+  Pourquoi choisir nous ?
+    </h2>
+    <div class="features-grid-creative">
+      <div class="feature-card-creative">
+        <div class="feature-icon-wrapper">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        <h3 class="feature-title-creative">Qualité Certifiée</h3>
+        <p class="feature-text-creative">Tous nos produits sont testés dermatologiquement et certifiés bio</p>
+      </div>
+
+      <div class="feature-card-creative">
+        <div class="feature-icon-wrapper">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h3 class="feature-title-creative">Livraison Express</h3>
+        <p class="feature-text-creative">Recevez vos produits en 24-48h partout en France</p>
+      </div>
+
+      <div class="feature-card-creative">
+        <div class="feature-icon-wrapper">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h3 class="feature-title-creative">Meilleur Prix</h3>
+        <p class="feature-text-creative">Garantie du meilleur prix avec notre politique de remboursement</p>
+      </div>
+
+      <div class="feature-card-creative">
+        <div class="feature-icon-wrapper">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          </svg>
+        </div>
+        <h3 class="feature-title-creative">Service Client</h3>
+        <p class="feature-text-creative">Une équipe dédiée pour répondre à toutes vos questions 7j/7</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Creative -->
+<section class="newsletter-creative">
+  <div class="newsletter-wrapper">
+    <div class="newsletter-decoration">
+      <div class="deco-heart">💗</div>
+      <div class="deco-star">✨</div>
+      <div class="deco-lipstick">💄</div>
+    </div>
+    <div class="newsletter-content-wrapper">
+      <h2 class="newsletter-title-creative">
+        Rejoignez notre <span class="gradient-text-white">communauté beauté</span>
+      </h2>
+      <p class="newsletter-subtitle-creative">
+        Recevez en exclusivité nos offres, conseils beauté et nouveautés
+      </p>
+      <div class="newsletter-form-creative">
+        <div class="input-wrapper-creative">
+          <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <input type="email" placeholder="Votre adresse email" class="newsletter-input-creative">
+        </div>
+        <button class="btn-newsletter-creative">
+          <span>S'inscrire</span>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="newsletter-note">🎁 Recevez -10% sur votre première commande</p>
+    </div>
+  </div>
+</section>

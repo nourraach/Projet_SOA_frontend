@@ -1,0 +1,62 @@
+<div class="favoris-container">
+  <!-- Header -->
+  <div class="header">
+    <h1 class="title">❤️ Mes Favoris</h1>
+    <button class="back-btn" (click)="goToProducts()">
+      ← Retour aux produits
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement de vos favoris...</p>
+  </div>
+
+  <!-- Aucun favori -->
+  <div *ngIf="!loading && favoris.length === 0" class="empty-state">
+    <div class="empty-icon">💔</div>
+    <h2>Aucun favori pour le moment</h2>
+    <p>Ajoutez des produits à vos favoris pour les retrouver facilement ici</p>
+    <button class="browse-btn" (click)="goToProducts()">
+      Découvrir nos produits
+    </button>
+  </div>
+
+  <!-- Liste des favoris -->
+  <div class="favoris-grid" *ngIf="!loading && favoris.length > 0">
+    <div class="favori-card" *ngFor="let favori of favoris">
+      
+      <!-- Bouton supprimer -->
+      <button class="remove-btn" (click)="retirerDesFavoris(favori.produit.idProduit)" title="Retirer des favoris">
+        ❌
+      </button>
+
+      <img [src]="favori.produit.image" class="product-img" [alt]="favori.produit.libelle">
+
+      <!-- Badge catégorie -->
+      <span class="category-badge" *ngIf="favori.produit.categorie">
+        {{ getCategoryName(favori.produit.categorie) }}
+      </span>
+
+      <h3 class="product-title">{{ favori.produit.libelle }}</h3>
+
+      <p class="product-brand">{{ favori.produit.marque }}</p>
+
+      <p class="product-short">{{ favori.produit.descriptionCourte }}</p>
+
+      <p class="product-price">{{ favori.produit.prix_unitaires }} DT</p>
+
+      <div class="product-actions">
+        <button class="add-btn" (click)="addToCart(favori.produit.idProduit)">
+          🛒 Ajouter au panier
+        </button>
+        <button class="detail-btn" [routerLink]="['/products', favori.produit.idProduit]">
+          👁️ Détails
+        </button>
+      </div>
+
+      <p class="date-ajout">Ajouté le {{ favori.dateAjout | date:'dd/MM/yyyy' }}</p>
+    </div>
+  </div>
+</div>

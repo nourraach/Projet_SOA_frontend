@@ -1,0 +1,65 @@
+<!-- Bouton flottant -->
+<button class="chat-button" (click)="toggleChat()" [class.open]="isOpen">
+  <svg *ngIf="!isOpen" width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+  </svg>
+  <svg *ngIf="isOpen" width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+  </svg>
+</button>
+
+<!-- Fenêtre de chat -->
+<div class="chat-window" [class.open]="isOpen">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="header-content">
+      <div class="bot-avatar">🤖</div>
+      <div>
+        <h3>Assistant Virtuel</h3>
+        <p>En ligne</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages">
+    <div *ngFor="let message of messages" 
+         class="message" 
+         [class.user]="!message.isBot"
+         [class.bot]="message.isBot">
+      <div class="message-avatar" *ngIf="message.isBot">🤖</div>
+      <div class="message-content">
+        <div class="message-bubble">{{ message.text }}</div>
+        <div class="message-time">{{ message.timestamp | date:'HH:mm' }}</div>
+      </div>
+      <div class="message-avatar" *ngIf="!message.isBot">👤</div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div *ngIf="isTyping" class="message bot">
+      <div class="message-avatar">🤖</div>
+      <div class="message-content">
+        <div class="typing-indicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input">
+    <input 
+      type="text" 
+      [(ngModel)]="userInput" 
+      (keyup.enter)="sendMessage()"
+      placeholder="Tapez votre message..."
+    >
+    <button (click)="sendMessage()" [disabled]="!userInput.trim()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+      </svg>
+    </button>
+  </div>
+</div>
