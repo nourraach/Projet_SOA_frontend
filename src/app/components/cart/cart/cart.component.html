@@ -26,9 +26,9 @@
             {{ item.sousTotal }} DT
           </div>
           <div class="cell actions-cell">
-            <button class="btn-qty" (click)="addQty(item.produit.idProduit)">+</button>
-            <button class="btn-qty" (click)="removeQty(item.produit.idProduit)">-</button>
-            <button class="btn-remove" (click)="remove(item.produit.idProduit)">Supprimer</button>
+            <button class="btn-qty" (click)="addQty(item.produit.id_produit || item.produit.idProduit)">+</button>
+            <button class="btn-qty" (click)="removeQty(item.produit.id_produit || item.produit.idProduit)">-</button>
+            <button class="btn-remove" (click)="remove(item.produit.id_produit || item.produit.idProduit)">Supprimer</button>
           </div>
         </div>
       </div>

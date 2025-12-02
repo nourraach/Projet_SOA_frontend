@@ -3,7 +3,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #d3062f 0%, #FF4081 50%, #eee8ea 100%);
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(248, 244, 246, 0.8) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(232, 213, 219, 0.8) 0%, transparent 50%),
+    linear-gradient(135deg, #f8f4f6 0%, #e8d5db 25%, #d4a5b0 50%, #c4919c 75%, #b07d88 100%);
   position: relative;
   padding: 20px;
   overflow: hidden;
@@ -16,8 +19,8 @@
   right: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(255, 23, 68, 0.3) 0%, transparent 70%);
-  animation: rotate 20s linear infinite;
+  background: radial-gradient(circle, rgba(212, 165, 176, 0.15) 0%, transparent 70%);
+  animation: rotate 30s linear infinite;
 }
 
 .auth-container::after {
@@ -27,8 +30,8 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(245, 0, 87, 0.3) 0%, transparent 70%);
-  animation: rotate 15s linear infinite reverse;
+  background: radial-gradient(circle, rgba(196, 145, 156, 0.12) 0%, transparent 70%);
+  animation: rotate 25s linear infinite reverse;
 }
 
 @keyframes rotate {
@@ -37,20 +40,21 @@
 }
 
 .auth-card {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(25px);
+  border-radius: 28px;
   box-shadow: 
-    0 30px 90px rgba(255, 23, 68, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  padding: 50px;
+    0 25px 80px rgba(176, 125, 136, 0.25),
+    0 15px 35px rgba(196, 145, 156, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  padding: 60px;
   width: 100%;
-  max-width: 480px;
-  animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 500px;
+  animation: slideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   position: relative;
   z-index: 1;
-  border: 2px solid rgba(255, 64, 129, 0.2);
+  border: 1px solid rgba(212, 165, 176, 0.3);
 }
 
 @keyframes slideUp {
@@ -71,75 +75,94 @@
 }
 
 .auth-header::before {
-  content: '✨';
+  content: '🌸';
   position: absolute;
-  top: -30px;
+  top: -35px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 40px;
-  animation: float 3s ease-in-out infinite;
+  font-size: 42px;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(212, 165, 176, 0.3));
 }
 
 @keyframes float {
-  0%, 100% { transform: translateX(-50%) translateY(0px); }
-  50% { transform: translateX(-50%) translateY(-10px); }
+  0%, 100% { 
+    transform: translateX(-50%) translateY(0px) rotate(0deg); 
+    opacity: 0.9;
+  }
+  50% { 
+    transform: translateX(-50%) translateY(-12px) rotate(5deg); 
+    opacity: 1;
+  }
 }
 
 .auth-header h1 {
-  font-size: 36px;
-  font-weight: 800;
-  background: linear-gradient(135deg, #FF1744 0%, #F50057 50%, #FF4081 100%);
+  font-size: 38px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #b07d88 0%, #c4919c 30%, #d4a5b0 70%, #a67179 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin: 0 0 12px 0;
-  letter-spacing: -1px;
-  text-shadow: 0 4px 20px rgba(255, 23, 68, 0.3);
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 15px rgba(176, 125, 136, 0.2);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .auth-header p {
-  font-size: 15px;
-  color: #64748b;
+  font-size: 16px;
+  color: #8b7a7f;
   margin: 0;
-  font-weight: 500;
+  font-weight: 400;
+  opacity: 0.85;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  position: relative;
 }
 
 .form-group label {
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: #2d3748;
-  margin-bottom: 8px;
+  color: #6b5b5f;
+  margin-bottom: 10px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .form-group input {
   width: 100%;
-  padding: 14px 18px;
+  padding: 16px 20px;
   font-size: 15px;
-  border: 2px solid #e2e8f0;
-  border-radius: 12px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid #e8d5db;
+  border-radius: 14px;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   box-sizing: border-box;
-  background: #f8fafc;
+  background: #faf8f9;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .form-group input:focus {
   outline: none;
-  border-color: #FF1744;
+  border-color: #c4919c;
   background: white;
   box-shadow: 
-    0 0 0 4px rgba(255, 23, 68, 0.1),
-    0 8px 16px rgba(255, 23, 68, 0.15);
-  transform: translateY(-2px);
+    0 0 0 4px rgba(196, 145, 156, 0.12),
+    0 8px 20px rgba(176, 125, 136, 0.15);
+  transform: translateY(-1px);
 }
 
 .form-group input:disabled {
-  background-color: #f7fafc;
+  background-color: #f5f2f3;
   cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.form-group input::placeholder {
+  color: #b8a5aa;
+  font-style: italic;
 }
 
 .password-input {
@@ -167,8 +190,8 @@
 }
 
 .toggle-password:hover {
-  color: #FF1744;
-  background: rgba(255, 23, 68, 0.1);
+  color: #c4919c;
+  background: rgba(196, 145, 156, 0.1);
   border-radius: 8px;
 }
 
@@ -201,21 +224,22 @@
 
 .btn-primary {
   width: 100%;
-  padding: 16px 24px;
-  font-size: 17px;
-  font-weight: 700;
+  padding: 18px 28px;
+  font-size: 16px;
+  font-weight: 600;
   color: white;
-  background: linear-gradient(135deg, #FF1744 0%, #F50057 100%);
+  background: linear-gradient(135deg, #b07d88 0%, #c4919c 50%, #d4a5b0 100%);
   border: none;
-  border-radius: 12px;
+  border-radius: 14px;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  margin-top: 12px;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-top: 16px;
   position: relative;
   overflow: hidden;
   box-shadow: 
-    0 10px 30px rgba(255, 23, 68, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    0 12px 35px rgba(176, 125, 136, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .btn-primary::before {
@@ -234,11 +258,11 @@
 }
 
 .btn-primary:hover:not(:disabled) {
-  transform: translateY(-3px) scale(1.02);
+  transform: translateY(-2px) scale(1.01);
   box-shadow: 
-    0 15px 40px rgba(255, 23, 68, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
-  background: linear-gradient(135deg, #F50057 0%, #FF1744 100%);
+    0 18px 45px rgba(176, 125, 136, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+  background: linear-gradient(135deg, #a67179 0%, #b07d88 50%, #c4919c 100%);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -272,13 +296,14 @@
 }
 
 .forgot-password-link a {
-  color: #FF1744;
+  color: #c4919c;
   text-decoration: none;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   transition: all 0.3s ease;
   position: relative;
   padding: 2px 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .forgot-password-link a::after {
@@ -288,12 +313,12 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #FF1744, #FF4081);
+  background: linear-gradient(90deg, #c4919c, #d4a5b0);
   transition: width 0.3s ease;
 }
 
 .forgot-password-link a:hover {
-  color: #F50057;
+  color: #b07d88;
 }
 
 .forgot-password-link a:hover::after {
@@ -309,14 +334,15 @@
 
 .auth-footer p {
   font-size: 14px;
-  color: #718096;
+  color: #8b7a7f;
   margin: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .auth-footer a {
-  color: #FF1744;
+  color: #c4919c;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
   transition: all 0.3s ease;
   position: relative;
   padding: 2px 0;
@@ -329,12 +355,12 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #FF1744, #FF4081);
+  background: linear-gradient(90deg, #c4919c, #d4a5b0);
   transition: width 0.3s ease;
 }
 
 .auth-footer a:hover {
-  color: #F50057;
+  color: #b07d88;
 }
 
 .auth-footer a:hover::after {
@@ -371,10 +397,16 @@
 /* Responsive */
 @media (max-width: 480px) {
   .auth-card {
-    padding: 24px;
+    padding: 32px 24px;
+    margin: 10px;
   }
 
   .auth-header h1 {
-    font-size: 24px;
+    font-size: 28px;
+  }
+  
+  .auth-header::before {
+    font-size: 36px;
+    top: -30px;
   }
 }

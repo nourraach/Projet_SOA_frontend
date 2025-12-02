@@ -64,10 +64,21 @@ export class FavorisComponent implements OnInit {
     });
   }
 
-  getCategoryName(categorie: string | Categorie | undefined): string {
+  getCategoryName(categorie: string | Categorie | any | undefined): string {
     if (!categorie) return '';
     if (typeof categorie === 'string') return categorie;
-    return categorie.nom_Cat || '';
+    if (typeof categorie === 'object') {
+      // Gérer toutes les variations possibles de noms de propriétés
+      return categorie.nom_cat || categorie.nom_Cat || categorie.libelle || categorie.name || '';
+    }
+    return '';
+  }
+
+  /**
+   * Obtenir l'ID du produit (gère les deux formats)
+   */
+  getProductId(produit: any): number {
+    return produit.id_produit || produit.idProduit || 0;
   }
 
   goToProducts(): void {

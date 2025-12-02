@@ -82,7 +82,7 @@ export class ProductListComponent implements OnInit {
             if (typeof p.categorie === 'string') {
               return p.categorie;
             } else if (p.categorie && typeof p.categorie === 'object') {
-              return p.categorie.nom_Cat;
+              return p.categorie.nom_cat;
             }
             return null;
           })
@@ -123,7 +123,7 @@ export class ProductListComponent implements OnInit {
       const matchSearch = !this.searchTerm || 
         produit.libelle?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
         produit.marque?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-        produit.descriptionCourte?.toLowerCase().includes(this.searchTerm.toLowerCase());
+        (produit.description_courte || produit.descriptionCourte)?.toLowerCase().includes(this.searchTerm.toLowerCase());
 
       // Filtre par catégorie - gérer string ET objet
       let matchCategory = !this.selectedCategory;
@@ -133,10 +133,10 @@ export class ProductListComponent implements OnInit {
           // Catégorie est une string directe
           matchCategory = produit.categorie === this.selectedCategory;
           console.log(`🏷️ [Filter] Produit "${produit.libelle}" - Catégorie (string): "${produit.categorie}" - Match: ${matchCategory}`);
-        } else if (produit.categorie && typeof produit.categorie === 'object' && 'nom_Cat' in produit.categorie) {
-          // Catégorie est un objet avec nom_Cat
-          matchCategory = produit.categorie.nom_Cat === this.selectedCategory;
-          console.log(`🏷️ [Filter] Produit "${produit.libelle}" - Catégorie (objet): "${produit.categorie.nom_Cat}" - Match: ${matchCategory}`);
+        } else if (produit.categorie && typeof produit.categorie === 'object' && 'nom_cat' in produit.categorie) {
+          // Catégorie est un objet avec nom_cat
+          matchCategory = produit.categorie.nom_cat === this.selectedCategory;
+          console.log(`🏷️ [Filter] Produit "${produit.libelle}" - Catégorie (objet): "${produit.categorie.nom_cat}" - Match: ${matchCategory}`);
         } else {
           console.log(`⚠️ [Filter] Produit "${produit.libelle}" - Pas de catégorie`);
         }
@@ -173,7 +173,9 @@ export class ProductListComponent implements OnInit {
       console.log(`  - ${p.libelle}: "${catName}"`);
     });
     
+    console.log('🔍 [Filter] Avant filtrage - selectedCategory:', this.selectedCategory);
     this.applyFilters();
+    console.log('✅ [Filter] Après filtrage - Résultats:', this.produitsFiltered.length);
   }
 
   /**
@@ -195,7 +197,8 @@ export class ProductListComponent implements OnInit {
   /**
    * Ajouter au panier
    */
-  addToCart(id: number): void {
+  addToCart(produit: Produit): void {
+    const id = this.getProductId(produit);
     console.log('🛒 [ProductList] Ajout au panier - ProduitId:', id);
     console.log('🔐 [ProductList] Token:', localStorage.getItem('token') ? 'Présent' : 'Absent');
     
@@ -222,12 +225,23 @@ export class ProductListComponent implements OnInit {
   }
 
   /**
-   * Obtenir le nom de la catégorie (string ou objet)
+   * Obtenir le nom de la catégorie (string ou objet) - Version améliorée
    */
-  getCategoryName(categorie: string | Categorie | undefined): string {
+  getCategoryName(categorie: string | Categorie | any | undefined): string {
     if (!categorie) return '';
     if (typeof categorie === 'string') return categorie;
-    return categorie.nom_Cat || '';
+    if (typeof categorie === 'object') {
+      // Gérer toutes les variations possibles de noms de propriétés
+      return categorie.nom_cat || categorie.nom_Cat || categorie.libelle || categorie.name || '';
+    }
+    return '';
+  }
+
+  /**
+   * Obtenir l'ID du produit (gère les deux formats)
+   */
+  getProductId(produit: Produit): number {
+    return produit.id_produit || produit.idProduit || 0;
   }
 
   /**
@@ -240,7 +254,10 @@ export class ProductListComponent implements OnInit {
       next: (favoris) => {
         this.favorisMap.clear();
         favoris.forEach(f => {
-          this.favorisMap.set(f.produit.idProduit, true);
+          const produitId = this.getProductId(f.produit);
+          if (produitId) {
+            this.favorisMap.set(produitId, true);
+          }
         });
       },
       error: (err) => {
@@ -279,5 +296,49 @@ export class ProductListComponent implements OnInit {
         alert('Erreur lors de la modification des favoris');
       }
     });
+  }
+
+  /**
+   * Méthode de debug pour tester les filtres
+   */
+  debugFilters(): void {
+    console.log('🐛 [DEBUG] === ÉTAT ACTUEL DES FILTRES ===');
+    console.log('🔍 Terme de recherche:', this.searchTerm);
+    console.log('📂 Catégorie sélectionnée:', this.selectedCategory);
+    console.log('📦 Nombre total de produits:', this.produits.length);
+    console.log('🎯 Produits filtrés:', this.produitsFiltered.length);
+    console.log('📋 Catégories disponibles:', this.categories);
+    
+    console.log('\n🔍 [DEBUG] === DÉTAIL DES PRODUITS ===');
+    this.produits.forEach((p, index) => {
+      const catName = this.getCategoryName(p.categorie);
+      console.log(`${index + 1}. ${p.libelle} - Catégorie: "${catName}" (Type: ${typeof p.categorie})`);
+    });
+    
+    console.log('\n🎯 [DEBUG] === TEST DE FILTRAGE MANUEL ===');
+    const testFilter = this.produits.filter(produit => {
+      const matchSearch = !this.searchTerm || 
+        produit.libelle?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        produit.marque?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        produit.descriptionCourte?.toLowerCase().includes(this.searchTerm.toLowerCase());
+
+      let matchCategory = !this.selectedCategory;
+      
+      if (this.selectedCategory) {
+        if (typeof produit.categorie === 'string') {
+          matchCategory = produit.categorie === this.selectedCategory;
+        } else if (produit.categorie && typeof produit.categorie === 'object' && 'nom_Cat' in produit.categorie) {
+          matchCategory = produit.categorie.nom_Cat === this.selectedCategory;
+        }
+      }
+
+      console.log(`  - ${produit.libelle}: Search(${matchSearch}) + Category(${matchCategory}) = ${matchSearch && matchCategory}`);
+      return matchSearch && matchCategory;
+    });
+    
+    console.log(`✅ [DEBUG] Résultat du test manuel: ${testFilter.length} produits`);
+    
+    // Forcer un nouveau filtrage
+    this.applyFilters();
   }
 }

@@ -1,0 +1,21 @@
+<div 
+  class="quote-notification" 
+  *ngIf="showNotification && currentQuote"
+  [style.border-left-color]="getCategoryColor(currentQuote.category)"
+
+>
+  <div class="quote-header">
+    <span class="quote-icon">{{ getCategoryIcon(currentQuote.category) }}</span>
+    <span class="quote-title">Citation du moment</span>
+    <button class="close-btn" (click)="hideNotification()">×</button>
+  </div>
+  
+  <div class="quote-content">
+    <p class="quote-text">"{{ currentQuote.text }}"</p>
+    <p class="quote-author">— {{ currentQuote.author }}</p>
+  </div>
+  
+  <div class="quote-footer">
+    <small>Prenez soin de vous aujourd'hui 💕</small>
+  </div>
+</div>

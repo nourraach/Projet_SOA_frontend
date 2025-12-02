@@ -1,12 +1,25 @@
 <div class="admin-products">
+  <!-- Admin Status Check - RESTRICTION SUPPRIMÉE -->
+  <div class="admin-status" *ngIf="false" style="display: none;">
+    <!-- Restriction supprimée - accès libre pour tous les utilisateurs connectés -->
+  </div>
+
   <div class="header">
     <h1>Gestion des Produits</h1>
-    <button class="btn-add" (click)="openAddModal()">
-      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-      </svg>
-      Ajouter un produit
-    </button>
+    <div class="header-actions">
+      <button class="btn-debug" (click)="debugProducts()" style="background: #007bff; color: white; border: none; padding: 8px 12px; border-radius: 4px; margin-right: 10px; cursor: pointer;">
+        🔍 Debug Données
+      </button>
+      <button class="btn-jwt" (click)="testJWTToken()" style="background: #28a745; color: white; border: none; padding: 8px 12px; border-radius: 4px; margin-right: 10px; cursor: pointer;">
+        🔑 Test JWT
+      </button>
+      <button class="btn-add" (click)="openAddModal()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Ajouter un produit
+      </button>
+    </div>
   </div>
 
   <div class="products-table" *ngIf="!loading && products.length">
@@ -24,14 +37,30 @@
       <tbody>
         <tr *ngFor="let product of products">
           <td>
-            <img [src]="product.imageUrl" [alt]="product.libelle" class="product-img">
+            <img [src]="product.image" [alt]="product.libelle" class="product-img">
           </td>
           <td>{{ product.libelle }}</td>
-          <td>{{ product.categorie?.libelle || 'N/A' }}</td>
-          <td>{{ product.prix }} DT</td>
+          <td>
+            <span *ngIf="getCategoryName(product); else noCategory">
+              {{ getCategoryName(product) }}
+            </span>
+            <ng-template #noCategory>
+              <span style="color: #999; font-style: italic;">
+                {{ product.id_cat || product.idCat ? 'Catégorie ID: ' + (product.id_cat || product.idCat) : 'Aucune catégorie' }}
+              </span>
+            </ng-template>
+          </td>
+          <td>
+            <span *ngIf="product.prix_unitaires || product.prix; else noPrice" class="price-display">
+              {{ product.prix_unitaires || product.prix }} DT
+            </span>
+            <ng-template #noPrice>
+              <span style="color: #ff4444; font-weight: bold;">Prix manquant</span>
+            </ng-template>
+          </td>
           <td>
             <span class="stock-badge" [class.low]="product.stock < 10">
-              {{ product.stock }}
+              {{ product.stock || 'N/A' }}
             </span>
           </td>
           <td>
@@ -41,7 +70,9 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                 </svg>
               </button>
-              <button class="btn-delete" (click)="deleteProduct(product.idProduit)">
+              <button class="btn-delete" 
+                      (click)="deleteProduct(product.id_produit || product.idProduit)"
+                      title="Supprimer le produit">
                 <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                 </svg>
@@ -72,35 +103,71 @@
         </div>
 
         <div class="form-group">
-          <label>Description</label>
-          <textarea [(ngModel)]="currentProduct.description" name="description" rows="3"></textarea>
+          <label>Description courte</label>
+          <textarea [(ngModel)]="currentProduct.description_courte" name="description_courte" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Description longue</label>
+          <textarea [(ngModel)]="currentProduct.description_longue" name="description_longue" rows="3"></textarea>
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label>Prix (DT)</label>
-            <input type="number" [(ngModel)]="currentProduct.prix" name="prix" step="0.01" required>
+            <input type="number" [(ngModel)]="currentProduct.prix_unitaires" name="prix_unitaires" step="0.01" required>
           </div>
 
           <div class="form-group">
-            <label>Stock</label>
-            <input type="number" [(ngModel)]="currentProduct.stock" name="stock" required>
+            <label>Marque</label>
+            <input type="text" [(ngModel)]="currentProduct.marque" name="marque">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type de peau</label>
+            <input type="text" [(ngModel)]="currentProduct.type_peau" name="type_peau">
+          </div>
+
+          <div class="form-group">
+            <label>Pays d'origine</label>
+            <input type="text" [(ngModel)]="currentProduct.pays_origine" name="pays_origine">
           </div>
         </div>
 
         <div class="form-group">
           <label>Catégorie</label>
-          <select [(ngModel)]="currentProduct.categorie.idCategorie" name="categorie" required>
+          <select [(ngModel)]="currentProduct.id_cat" name="id_cat" required>
             <option [value]="null">Sélectionner une catégorie</option>
-            <option *ngFor="let cat of categories" [value]="cat.idCategorie">
-              {{ cat.libelle }}
+            <option *ngFor="let cat of categories" [value]="cat.id_cat">
+              {{ cat.nom_cat }}
             </option>
           </select>
         </div>
 
         <div class="form-group">
           <label>URL de l'image</label>
-          <input type="text" [(ngModel)]="currentProduct.imageUrl" name="imageUrl">
+          <input type="text" [(ngModel)]="currentProduct.image" name="image">
+        </div>
+
+        <div class="form-group">
+          <label>Ingrédients</label>
+          <textarea [(ngModel)]="currentProduct.ingredients" name="ingredients" rows="2"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Note (0-5)</label>
+            <input type="number" [(ngModel)]="currentProduct.note" name="note" min="0" max="5" step="0.1">
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" [(ngModel)]="currentProduct.hypoallergenique" name="hypoallergenique">
+              Hypoallergénique
+            </label>
+          </div>
         </div>
 
         <div class="modal-actions">

@@ -32,24 +32,36 @@ export interface AuthResponse {
 }
 
 export interface Categorie {
-  idCat: number;
-  nom_Cat: string;
+  id_cat: number;
+  nom_cat: string;
   produits?: Produit[];
 }
 
 export interface Produit {
-  idProduit: number;
+  // Primary fields (snake_case from DB)
+  id_produit?: number;
   libelle: string;
-  prix_unitaires: number;
+  prix_unitaires?: number;
   image: string;
-  descriptionCourte: string;
-  descriptionLongue: string;
+  description_courte?: string;
+  description_longue?: string;
   marque: string;
-  typePeau: string;
-  paysOrigine: string;
+  type_peau?: string;
+  pays_origine?: string;
   hypoallergenique: boolean;
   note: number;
   ingredients: string;
+  id_cat?: number;
+  
+  // Alternative fields (camelCase - might be returned by backend)
+  idProduit?: number;
+  prix?: number;
+  descriptionCourte?: string;
+  descriptionLongue?: string;
+  typePeau?: string;
+  paysOrigine?: string;
+  idCat?: number;
+  
   categorie?: string | Categorie;  // Peut être une string ou un objet Categorie
 }
 

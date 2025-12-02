@@ -146,7 +146,7 @@ export class ChatbotComponent {
   private showCategories(): void {
     this.productService.getAllCategories().subscribe({
       next: (categories) => {
-        const catList = categories.map(c => `• ${c.nom_Cat}`).join('\n');
+        const catList = categories.map(c => `• ${c.nom_cat}`).join('\n');
         this.addBotMessage(`Voici nos catégories :\n\n${catList}\n\nQuelle catégorie vous intéresse ?`);
       },
       error: () => {

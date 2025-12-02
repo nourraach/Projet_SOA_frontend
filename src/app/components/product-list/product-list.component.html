@@ -54,6 +54,9 @@
   <!-- Résultats -->
   <div class="results-info">
     <p>{{ produitsFiltered.length }} produit(s) trouvé(s)</p>
+    <button class="debug-btn" (click)="debugFilters()" style="margin-left: 10px; padding: 5px 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      🔍 Debug Filtres
+    </button>
   </div>
 
   <!-- Loading -->
@@ -75,11 +78,11 @@
       <!-- Bouton favori -->
       <button 
         class="favori-btn" 
-        [class.active]="isFavori(p.idProduit)"
-        (click)="toggleFavori(p.idProduit, $event)"
-        [title]="isFavori(p.idProduit) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+        [class.active]="isFavori(getProductId(p))"
+        (click)="toggleFavori(getProductId(p), $event)"
+        [title]="isFavori(getProductId(p)) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
       >
-        {{ isFavori(p.idProduit) ? '❤️' : '🤍' }}
+        {{ isFavori(getProductId(p)) ? '❤️' : '🤍' }}
       </button>
 
       <img [src]="p.image" class="product-img" [alt]="p.libelle">
@@ -93,12 +96,12 @@
 
       <p class="product-brand">{{ p.marque }}</p>
 
-      <p class="product-short">{{ p.descriptionCourte }}</p>
+      <p class="product-short">{{ p.description_courte || p.descriptionCourte }}</p>
 
-      <p class="product-price">{{ p.prix_unitaires }} DT</p>
+      <p class="product-price">{{ p.prix_unitaires || p.prix }} DT</p>
 
       <div class="product-actions">
-        <button class="add-btn" (click)="addToCart(p.idProduit)">
+        <button class="add-btn" (click)="addToCart(p)">
           🛒 Ajouter
         </button>
         <button class="detail-btn" (click)="openProductDetails(p)">
@@ -129,19 +132,19 @@
           
           <p class="modal-brand">{{ selectedProduct.marque }}</p>
           
-          <p class="modal-price">{{ selectedProduct.prix_unitaires }} DT</p>
+          <p class="modal-price">{{ selectedProduct.prix_unitaires || selectedProduct.prix }} DT</p>
           
           <div class="modal-description">
             <h3>Description</h3>
-            <p>{{ selectedProduct.descriptionLongue || selectedProduct.descriptionCourte }}</p>
+            <p>{{ selectedProduct.description_longue || selectedProduct.descriptionLongue || selectedProduct.description_courte || selectedProduct.descriptionCourte }}</p>
           </div>
 
           <div class="modal-details">
-            <div class="detail-item" *ngIf="selectedProduct.typePeau">
-              <strong>Type de peau:</strong> {{ selectedProduct.typePeau }}
+            <div class="detail-item" *ngIf="selectedProduct.type_peau || selectedProduct.typePeau">
+              <strong>Type de peau:</strong> {{ selectedProduct.type_peau || selectedProduct.typePeau }}
             </div>
-            <div class="detail-item" *ngIf="selectedProduct.paysOrigine">
-              <strong>Origine:</strong> {{ selectedProduct.paysOrigine }}
+            <div class="detail-item" *ngIf="selectedProduct.pays_origine || selectedProduct.paysOrigine">
+              <strong>Origine:</strong> {{ selectedProduct.pays_origine || selectedProduct.paysOrigine }}
             </div>
             <div class="detail-item" *ngIf="selectedProduct.hypoallergenique">
               <strong>Hypoallergénique:</strong> Oui
@@ -149,10 +152,13 @@
             <div class="detail-item" *ngIf="selectedProduct.note">
               <strong>Note:</strong> {{ selectedProduct.note }}/5 ⭐
             </div>
+            <div class="detail-item" *ngIf="selectedProduct.ingredients">
+              <strong>Ingrédients:</strong> {{ selectedProduct.ingredients }}
+            </div>
           </div>
 
           <div class="modal-actions">
-            <button class="modal-add-btn" (click)="addToCart(selectedProduct.idProduit); closeModal()">
+            <button class="modal-add-btn" (click)="addToCart(selectedProduct); closeModal()">
               🛒 Ajouter au panier
             </button>
           </div>

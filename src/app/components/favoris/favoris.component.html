@@ -28,7 +28,7 @@
     <div class="favori-card" *ngFor="let favori of favoris">
       
       <!-- Bouton supprimer -->
-      <button class="remove-btn" (click)="retirerDesFavoris(favori.produit.idProduit)" title="Retirer des favoris">
+      <button class="remove-btn" (click)="retirerDesFavoris(getProductId(favori.produit))" title="Retirer des favoris">
         ❌
       </button>
 
@@ -48,10 +48,10 @@
       <p class="product-price">{{ favori.produit.prix_unitaires }} DT</p>
 
       <div class="product-actions">
-        <button class="add-btn" (click)="addToCart(favori.produit.idProduit)">
+        <button class="add-btn" (click)="addToCart(getProductId(favori.produit))">
           🛒 Ajouter au panier
         </button>
-        <button class="detail-btn" [routerLink]="['/products', favori.produit.idProduit]">
+        <button class="detail-btn" [routerLink]="['/products', getProductId(favori.produit)]">
           👁️ Détails
         </button>
       </div>

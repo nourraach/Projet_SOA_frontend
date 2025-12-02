@@ -82,11 +82,11 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
 
-  // Admin (protégé - ADMIN seulement)
+  // Admin (protégé - Restriction supprimée)
   {
     path: 'admin',
     component: AdminLayoutComponent,
-    canActivate: [authGuard, adminGuard],
+    canActivate: [authGuard], // Suppression du adminGuard
     children: [
       {
         path: '',

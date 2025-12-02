@@ -1,0 +1,148 @@
+.quote-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 350px;
+  max-width: 90vw;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #ff6b9d;
+  z-index: 1000;
+  animation: slideInSimple 0.5s ease-out;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideInSimple {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.quote-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.quote-icon {
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+.quote-title {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+  flex: 1;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.quote-content {
+  padding: 15px 20px;
+}
+
+.quote-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #444;
+  margin: 0 0 10px 0;
+  font-style: italic;
+  text-align: center;
+}
+
+.quote-author {
+  font-size: 13px;
+  color: #666;
+  text-align: right;
+  margin: 0;
+  font-weight: 500;
+}
+
+.quote-footer {
+  padding: 10px 20px 15px;
+  text-align: center;
+  border-top: 1px solid #f0f0f0;
+}
+
+.quote-footer small {
+  color: #888;
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .quote-notification {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Animation pour mobile */
+@media (max-width: 768px) {
+  @keyframes slideInSimple {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* Animation simple au hover */
+.quote-notification:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+/* Styles pour différentes catégories */
+.quote-notification[style*="border-left-color: #ff6b9d"] {
+  background: linear-gradient(135deg, #fff 0%, #fef7f7 100%);
+}
+
+.quote-notification[style*="border-left-color: #95e1d3"] {
+  background: linear-gradient(135deg, #fff 0%, #f7fffe 100%);
+}
+
+.quote-notification[style*="border-left-color: #ffd93d"] {
+  background: linear-gradient(135deg, #fff 0%, #fffef7 100%);
+}
+
+.quote-notification[style*="border-left-color: #ff8fab"] {
+  background: linear-gradient(135deg, #fff 0%, #fef8f9 100%);
+}
